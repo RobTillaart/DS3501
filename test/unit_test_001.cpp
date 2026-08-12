@@ -41,17 +41,17 @@ unittest_teardown()
 unittest(test_constants)
 {
   fprintf(stderr, "Error codes");
-  assertEqual(DS3501_OK           , 0x00);
-  assertEqual(DS3501_READ_ERROR   , 0x01);
-  assertEqual(DS3501_REQUEST_ERROR, 0x02);
-  assertEqual(DS3501_CONNECT_ERROR, 0x03);
-  assertEqual(DS3501_VALUE_ERROR  , 0x04);
-  assertEqual(DS3501_INDEX_ERROR  , 0x05);
+  assertEqual(DS3501_OK,             0x00);
+  assertEqual(DS3501_READ_ERROR,     0x01);
+  assertEqual(DS3501_REQUEST_ERROR,  0x02);
+  assertEqual(DS3501_CONNECT_ERROR,  0x03);
+  assertEqual(DS3501_VALUE_ERROR,    0x04);
+  assertEqual(DS3501_LUTINDEX_ERROR, 0x05);
 
   fprintf(stderr, "\nModi");
   assertEqual(DS3501_DEFAULT_MODE, 0x00);
-  assertEqual(DS3501_LUT_MODE, 0x01); 
-  assertEqual(DS3501_LUT_ADDER_MODE, 0x03); 
+  assertEqual(DS3501_LUT_MODE, 0x01);
+  assertEqual(DS3501_LUT_ADDER_MODE, 0x03);
 
   fprintf(stderr, "\nOther");
   assertEqual(DS3501_MIDDLE_VALUE, 0x40);

@@ -104,7 +104,7 @@ private:
   uint8_t  _lastValue = 255;  //  cached value.
   bool     _useNVRAM = false;
   bool     _useCache = false;
-  
+
   int      _error;
 };
 

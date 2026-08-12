@@ -300,6 +300,7 @@ Resets after being read.
 #### Should
 
 - investigate if all registers are accessible in default mode.
+- fix TODO in code / doc?
 
 
 #### Could

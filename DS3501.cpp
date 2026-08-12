@@ -110,7 +110,7 @@ bool DS3501::setValue(uint8_t value)
 
 int DS3501::getValue()
 {
-  //  TODO depends on LUT mode
+  //  TODO depends on LUT mode?
 
   //  test value is written
   if (_useCache) return _lastValue;
