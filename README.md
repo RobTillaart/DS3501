@@ -46,9 +46,10 @@ A separate library for the DS3502 exists.
 The DS3503 is a related device with an internal up / down counter and two 
 outputs (RW and Y) and an SYNC input. 
 It has no address lines and only supports address 0x28.
-The base potmeter (output RW) seems to be compatible so this library might work partially for the DS3503 too.
+The base potmeter (output RW) seems to be compatible so this library might 
+work partially for the DS3503 too.
 
-Maybe in the future libraries for the DS3501 and DS3503 will be written too.
+Maybe in the future a library for the DS3503 will be written.
 
 
 ### Special characters
@@ -238,7 +239,7 @@ Note this will differ from the set value often due to step size.
 ### Status 
 
 - **int16_t getTemperature()** returns in degrees C.
-INternally used in LUT modi.
+Internally used in LUT modi.
 - **int16_t getMilliVolt()** returns mV to keep integer math only.
 
 
@@ -267,10 +268,13 @@ The values are stored in non-volatile RAM so they are available automatically
 after a reboot.
 
 - **bool setLUTtable(uint8_t index, uint8_t value)** index = 0..35, value = 0..127
+Returns false in case of an error.
 - **int getLUTtable(uint8_t index)** retrieve the values in the LUT table.
 Returns -1 in case of an error.
 - **int getLUTAR()** returns LUT address currently used.
+Returns -1 in case of an error.
 - **int getWIPER()** returns the value of the wiper when in LUT mode.
+Returns -1 in case of an error.
 
 
 ### Debug
@@ -278,15 +282,15 @@ Returns -1 in case of an error.
 - **int getLastError()** returns last error of low level communication.
 Resets after being read.
 
-|  value  |  define                |  notes  |
-|:-------:|:-----------------------|:--------|
-|   0x00  |  DS3501_OK             |
-|   0x01  |  DS3501_READ_ERROR     |
-|   0x02  |  DS3501_REQUEST_ERROR  |
-|   0x03  |  DS3501_CONNECT_ERROR  |
-|   0x04  |  DS3501_VALUE_ERROR    |
-|   0x05  |  DS3501_INDEX_ERROR    |
-|  other  |  low level I2C         |
+|  value  |  define                 |  notes  |
+|:-------:|:------------------------|:--------|
+|   0x00  |  DS3501_OK              |
+|   0x01  |  DS3501_READ_ERROR      |
+|   0x02  |  DS3501_REQUEST_ERROR   |
+|   0x03  |  DS3501_CONNECT_ERROR   |
+|   0x04  |  DS3501_VALUE_ERROR     |
+|   0x05  |  DS3501_LUTINDEX_ERROR  |
+|  other  |  low level I2C          |
 
 
 ## Future
